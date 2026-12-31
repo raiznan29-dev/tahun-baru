@@ -34,7 +34,7 @@ li a{color:#8a2458;font-weight:800}
     <input id="nama" required maxlength="40">
     <label for="pesan">Harapan untuk tahun baru</label>
     <textarea id="pesan" rows="3" required maxlength="200"></textarea>
-    <button>Terbangkan harapan</button>
+        <button>Kirim harapan lewat WhatsApp</button>
   </form>
   <ul id="daftar" aria-live="polite"></ul>
 </main>
@@ -82,7 +82,7 @@ function tampil(d){
   const li=document.createElement('li'),a=document.createElement('a');
   li.textContent=`“${d.pesan}” dari ${d.nama}. `;
   a.textContent='Kirim lewat WhatsApp';a.target='_blank';a.rel='noopener';
-  a.href='https://wa.me/?text='+encodeURIComponent(`Selamat Tahun Baru 2027! ${d.pesan} (dari ${d.nama})`);
+  a.href='https://wa.me/6285188663990?text='+encodeURIComponent(`Selamat Tahun Baru 2027! ${d.pesan} (dari ${d.nama})`);
   li.append(a);$('daftar').prepend(li);
 }
 data.forEach(tampil);
@@ -92,7 +92,7 @@ $('form').onsubmit=e=>{
   if(!d.nama||!d.pesan)return;
   data.push(d);
   try{localStorage.setItem('harapan',JSON.stringify(data))}catch(e){}
-  tampil(d);e.target.reset();
+    tampil(d);e.target.reset();location.href=$('daftar').querySelector('a').href;
   [0,250,500].forEach(t=>setTimeout(ledak,t));
 };
 </script>
